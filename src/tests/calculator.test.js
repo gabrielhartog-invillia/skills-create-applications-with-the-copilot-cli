@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const { spawnSync } = require('node:child_process');
 const path = require('node:path');
 const {
-  add, subtract, multiply, divide, modulo, exponentiation, squareRoot,
+  add, subtract, multiply, divide, modulo, power, exponentiation, squareRoot,
 } = require('../calculator');
 
 const CLI = path.join(__dirname, '..', 'src', 'calculator.js');
@@ -46,6 +46,15 @@ describe('funções', () => {
     assert.throws(() => modulo(1, 0), /Módulo por zero/);
     assert.throws(() => modulo(Infinity, 2), /finitos/);
     assert.throws(() => modulo(2, NaN), /finitos/);
+  });
+
+  test('power', () => {
+    assert.equal(power(2, 3), 8);
+    assert.equal(power(2, -1), 0.5);
+    assert.equal(power(5, 0), 1);
+    assert.equal(power(9, 0.5), 3);
+    assert.equal(power(-2, 3), -8);
+    assert.equal(power(0, 0), 1);
   });
 
   test('exponentiation', () => {
@@ -116,6 +125,12 @@ describe('CLI', () => {
     assert.equal(run('^', '2', '3').stdout.trim(), '8');
     assert.equal(run('sqrt', '9').stdout.trim(), '3');
     assert.equal(run('squareRoot', '9').stdout.trim(), '3');
+  });
+
+  test('power por nome e símbolo', () => {
+    assert.equal(run('power', '2', '3').stdout.trim(), '8');
+    assert.equal(run('**', '2', '3').stdout.trim(), '8');
+    assert.equal(run('^', '2', '3').stdout.trim(), '8');
   });
 
   test('erros de operação retornam código 1 e mensagem', () => {
